@@ -1409,3 +1409,553 @@ button {
     width: min(320px, calc(100vw - 20px));
   }
 }
+
+/* Splash screen */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(
+    --splash-bg,
+    linear-gradient(135deg, #6558dc, color-mix(in oklab, #6558dc, black 40%))
+  );
+  color: #ffffff;
+  cursor: pointer;
+  transition:
+    opacity 450ms ease,
+    visibility 450ms;
+}
+
+html[data-splash="skip"] .splash-pending {
+  display: none;
+}
+
+.splash-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.splash-leaving .splash-content {
+  opacity: 0;
+  transform: scale(1.06);
+}
+
+/* Decorative layers */
+.splash-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.splash-orb {
+  position: absolute;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--splash-accent, #ffffff) 38%, transparent),
+    transparent 65%
+  );
+  filter: blur(20px);
+  animation: splash-drift 9s ease-in-out infinite alternate;
+}
+
+.splash-orb-a {
+  top: -25%;
+  left: -15%;
+}
+
+.splash-orb-b {
+  right: -20%;
+  bottom: -30%;
+  width: 70%;
+  opacity: 0.7;
+  animation-duration: 11s;
+  animation-direction: alternate-reverse;
+}
+
+.splash-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    color-mix(in srgb, currentColor 22%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse at center, black 10%, transparent 65%);
+}
+
+/* Content */
+.splash-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  transition:
+    opacity 450ms ease,
+    transform 450ms ease;
+}
+
+.splash-logo-wrap {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.splash-logo-wrap::before,
+.splash-logo-wrap::after {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 26px;
+  content: "";
+  animation: splash-ring 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+
+.splash-logo-wrap::after {
+  animation-delay: 1.2s;
+}
+
+.splash-logo {
+  position: relative;
+  display: grid;
+  width: 84px;
+  height: 84px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 26px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, currentColor 22%, transparent),
+    color-mix(in srgb, currentColor 6%, transparent)
+  );
+  box-shadow:
+    0 20px 50px rgb(0 0 0 / 18%),
+    inset 0 1px 0 color-mix(in srgb, currentColor 30%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.splash-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.splash-title {
+  margin: 0;
+  font-size: clamp(34px, 6vw, 54px);
+  font-weight: 760;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.splash-tagline {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  opacity: 0.75;
+  text-transform: uppercase;
+}
+
+.splash-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.splash-progress {
+  width: 200px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.splash-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: currentColor;
+  box-shadow: 0 0 12px currentColor;
+  transform-origin: left;
+  animation: splash-progress var(--splash-duration, 3s) cubic-bezier(0.45, 0, 0.25, 1) forwards;
+}
+
+.splash-loading-text {
+  font-size: 12px;
+  opacity: 0.7;
+  animation: splash-breathe 1.8s ease-in-out infinite;
+}
+
+.splash-skip {
+  position: absolute;
+  bottom: 26px;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  opacity: 0.5;
+}
+
+/* Entrance styles, staggered per item */
+.splash-item {
+  animation-duration: 750ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation-fill-mode: both;
+  animation-delay: calc(var(--i, 0) * 120ms);
+}
+
+.splash-anim-fade .splash-item {
+  animation-name: splash-fade;
+}
+
+.splash-anim-zoom .splash-item {
+  animation-name: splash-zoom;
+}
+
+.splash-anim-rise .splash-item {
+  animation-name: splash-rise;
+}
+
+@keyframes splash-fade {
+  from { opacity: 0; }
+}
+
+@keyframes splash-zoom {
+  from { opacity: 0; transform: scale(0.82); filter: blur(6px); }
+}
+
+@keyframes splash-rise {
+  from { opacity: 0; transform: translateY(28px); }
+}
+
+@keyframes splash-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes splash-ring {
+  from { opacity: 0.8; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.7); }
+}
+
+@keyframes splash-drift {
+  to { transform: translate(12%, 10%) scale(1.15); }
+}
+
+@keyframes splash-breathe {
+  50% { opacity: 0.4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash,
+  .splash-content { transition: none; }
+  .splash-item,
+  .splash-orb,
+  .splash-loading-text,
+  .splash-logo-wrap::before,
+  .splash-logo-wrap::after { animation: none; }
+}
+
+/* Customization */
+.settings-page {
+  max-width: 1180px;
+}
+
+.settings-section {
+  padding: 22px;
+}
+
+.settings-section-heading {
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+}
+
+.settings-loading {
+  min-height: 420px;
+}
+
+.settings-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  align-items: start;
+  gap: 32px;
+}
+
+.settings-form {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 22px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  transition: opacity 150ms ease;
+}
+
+.settings-form:disabled {
+  opacity: 0.45;
+}
+
+.settings-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.settings-field-label {
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.settings-field-hint {
+  color: var(--text-tertiary);
+  font-size: 11px;
+}
+
+.settings-input {
+  width: 100%;
+  max-width: 420px;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 13px;
+  padding: 0 12px;
+}
+
+.settings-input:focus-visible {
+  border-color: var(--brand);
+  outline: 3px solid color-mix(in srgb, var(--brand) 20%, transparent);
+}
+
+.settings-range {
+  width: 100%;
+  max-width: 420px;
+  accent-color: var(--brand);
+}
+
+.settings-inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.settings-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 11px;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 420px;
+}
+
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  border-top: 1px solid var(--border);
+  margin-top: 26px;
+  padding-top: 18px;
+}
+
+.settings-actions .button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface-soft);
+  padding: 3px;
+}
+
+.segmented button {
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 550;
+  padding: 7px 14px;
+}
+
+.segmented button[aria-pressed="true"] {
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--border), var(--shadow);
+  color: var(--text-primary);
+  font-weight: 650;
+}
+
+.swatches,
+.logo-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.swatch {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  overflow: hidden;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--border);
+  cursor: pointer;
+  padding: 0;
+}
+
+.swatch[aria-pressed="true"],
+.swatch[data-active="true"] {
+  box-shadow: 0 0 0 2px var(--text-primary);
+}
+
+.swatch-custom {
+  background: conic-gradient(#f43f5e, #f59e0b, #22c55e, #06b6d4, #6366f1, #d946ef, #f43f5e);
+}
+
+.swatch-custom input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.logo-options {
+  gap: 8px;
+}
+
+.logo-option {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text-secondary);
+}
+
+.logo-option[aria-pressed="true"] {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.logo-option img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.switch {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--border);
+  padding: 0;
+  transition: background 150ms ease;
+}
+
+.switch::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 20%);
+  content: "";
+  transition: transform 150ms ease;
+}
+
+.switch[aria-checked="true"] {
+  background: var(--brand);
+}
+
+.switch[aria-checked="true"]::after {
+  transform: translateX(16px);
+}
+
+.settings-form button:disabled,
+.settings-form label {
+  cursor: inherit;
+}
+
+.settings-preview {
+  position: sticky;
+  top: 92px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.splash-frame {
+  position: relative;
+  display: grid;
+  aspect-ratio: 16 / 10;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.splash-frame-scale {
+  transform: scale(0.6);
+}
+
+.splash-frame-off {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+@media (max-width: 1150px) {
+  .settings-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-preview {
+    position: static;
+    order: -1;
+    max-width: 480px;
+  }
+}

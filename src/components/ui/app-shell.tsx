@@ -34,6 +34,7 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
+import { CustomizationPage } from "@/components/customization/customization-page";
 
 type NavigationItem = {
   label: string;
@@ -368,6 +369,8 @@ export function AppShell() {
         <div className="page-content">
           {isOverview ? (
             <Dashboard />
+          ) : activePage === "Customization" ? (
+            <CustomizationPage />
           ) : (
             <ModulePlaceholder
               title={activePage}
