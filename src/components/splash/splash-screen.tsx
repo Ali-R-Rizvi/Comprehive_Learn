@@ -98,7 +98,12 @@ export function SplashScreen() {
   const [run, setRun] = useState(0);
 
   useEffect(() => {
+    // Strict Mode runs this effect twice; only the live run may decide, or the
+    // first run marks the splash as seen and the second one skips it.
+    let active = true;
+
     hydrateSplashSettings().then(() => {
+      if (!active) return;
       const current = useSplashStore.getState().settings;
       if (shouldSkipSplash(current)) {
         setPhase("done");
@@ -108,12 +113,17 @@ export function SplashScreen() {
       }
     });
 
-    return useSplashStore.subscribe((state, previous) => {
+    const unsubscribe = useSplashStore.subscribe((state, previous) => {
       if (state.previewKey !== previous.previewKey) {
         setRun((value) => value + 1);
         setPhase("showing");
       }
     });
+
+    return () => {
+      active = false;
+      unsubscribe();
+    };
   }, []);
 
   useEffect(() => {
