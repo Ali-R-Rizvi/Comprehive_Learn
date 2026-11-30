@@ -34,7 +34,7 @@ export const defaultSplashSettings: SplashSettings = {
   loadingText: "Preparing your workspace",
   logo: "graduation",
   logoImage: null,
-  color: "#6558dc",
+  color: "#159b72",
   background: "gradient",
   animation: "zoom",
   duration: 3,

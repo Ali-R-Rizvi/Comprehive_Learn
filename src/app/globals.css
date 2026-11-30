@@ -1420,7 +1420,7 @@ button {
   overflow: hidden;
   background: var(
     --splash-bg,
-    linear-gradient(135deg, #6558dc, color-mix(in oklab, #6558dc, black 40%))
+    linear-gradient(135deg, #159b72, color-mix(in oklab, #159b72, black 40%))
   );
   color: #ffffff;
   cursor: pointer;
