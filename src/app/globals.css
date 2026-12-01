@@ -1507,21 +1507,25 @@ html[data-splash="skip"] .splash-pending {
 
 .splash-logo-wrap {
   position: relative;
-  margin-bottom: 14px;
+  margin-bottom: 24px;
 }
 
+/* Spinner: a faint track with an arc rotating around the round logo */
 .splash-logo-wrap::before,
 .splash-logo-wrap::after {
   position: absolute;
-  inset: 0;
-  border: 1.5px solid color-mix(in srgb, currentColor 35%, transparent);
-  border-radius: 26px;
+  inset: -12px;
+  border: 3px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 50%;
   content: "";
-  animation: splash-ring 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
 }
 
 .splash-logo-wrap::after {
-  animation-delay: 1.2s;
+  border-color: transparent;
+  border-top-color: currentColor;
+  border-right-color: color-mix(in srgb, currentColor 45%, transparent);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, currentColor 60%, transparent));
+  animation: splash-spin 1s linear infinite;
 }
 
 .splash-logo {
@@ -1532,7 +1536,7 @@ html[data-splash="skip"] .splash-pending {
   place-items: center;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
-  border-radius: 26px;
+  border-radius: 50%;
   background: linear-gradient(
     145deg,
     color-mix(in srgb, currentColor 22%, transparent),
@@ -1544,10 +1548,12 @@ html[data-splash="skip"] .splash-pending {
   backdrop-filter: blur(8px);
 }
 
+/* Padding keeps square uploads inside the circle. */
 .splash-logo img {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  padding: 13px;
 }
 
 .splash-title {
@@ -1644,9 +1650,8 @@ html[data-splash="skip"] .splash-pending {
   to { transform: scaleX(1); }
 }
 
-@keyframes splash-ring {
-  from { opacity: 0.8; transform: scale(1); }
-  to { opacity: 0; transform: scale(1.7); }
+@keyframes splash-spin {
+  to { transform: rotate(360deg); }
 }
 
 @keyframes splash-drift {
@@ -1662,9 +1667,9 @@ html[data-splash="skip"] .splash-pending {
   .splash-content { transition: none; }
   .splash-item,
   .splash-orb,
-  .splash-loading-text,
-  .splash-logo-wrap::before,
-  .splash-logo-wrap::after { animation: none; }
+  .splash-loading-text { animation: none; }
+  /* A loading indicator should still move; just slow it down. */
+  .splash-logo-wrap::after { animation-duration: 3s; }
 }
 
 /* Customization */
