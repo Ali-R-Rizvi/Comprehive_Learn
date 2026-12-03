@@ -15,6 +15,7 @@ import {
   shouldSkipSplash,
   splashBackground,
   splashTextColor,
+  type SplashBorder,
   type SplashLogo,
   type SplashSettings,
 } from "@/lib/splash-config";
@@ -43,12 +44,24 @@ export function splashStyle(settings: SplashSettings) {
   } as CSSProperties;
 }
 
-export function SplashBackdrop() {
+export function SplashBackdrop({ border }: { border: SplashBorder }) {
   return (
     <div className="splash-backdrop" aria-hidden="true">
       <span className="splash-orb splash-orb-a" />
       <span className="splash-orb splash-orb-b" />
       <span className="splash-grid" />
+      {border !== "none" && (
+        <span className="splash-border">
+          {border === "corners" && (
+            <>
+              <i />
+              <i />
+              <i />
+              <i />
+            </>
+          )}
+        </span>
+      )}
     </div>
   );
 }
@@ -162,7 +175,7 @@ export function SplashScreen() {
       aria-label={`${settings.title || "Application"} is loading`}
       onClick={() => setPhase("leaving")}
     >
-      <SplashBackdrop />
+      <SplashBackdrop border={settings.border} />
       <SplashContent settings={settings} />
       <span className="splash-skip">Click anywhere or press Esc to skip</span>
     </div>

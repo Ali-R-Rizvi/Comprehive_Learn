@@ -12,6 +12,7 @@ import {
   splashColors,
   type SplashAnimation,
   type SplashBackground,
+  type SplashBorder,
   type SplashFrequency,
   type SplashLogo,
 } from "@/lib/splash-config";
@@ -23,6 +24,12 @@ const backgroundOptions: { value: SplashBackground; label: string }[] = [
   { value: "gradient", label: "Gradient" },
   { value: "solid", label: "Solid" },
   { value: "soft", label: "Soft" },
+];
+
+const borderOptions: { value: SplashBorder; label: string }[] = [
+  { value: "corners", label: "Corners" },
+  { value: "simple", label: "Simple" },
+  { value: "none", label: "None" },
 ];
 
 const animationOptions: { value: SplashAnimation; label: string }[] = [
@@ -257,6 +264,15 @@ function SplashSettingsSection() {
             />
           </Field>
 
+          <Field label="Border" hint="A frame around the edge of the screen.">
+            <Segmented
+              label="Border"
+              options={borderOptions}
+              value={settings.border}
+              onChange={(border) => update({ border })}
+            />
+          </Field>
+
           <Field label="Animation">
             <Segmented
               label="Animation"
@@ -308,7 +324,7 @@ function SplashSettingsSection() {
         <div className="settings-preview">
           <div className="settings-field-label">Live preview</div>
           <div className="splash-frame" style={splashStyle(settings)}>
-            <SplashBackdrop />
+            <SplashBackdrop border={settings.border} />
             <div className="splash-frame-scale">
               <SplashContent
                 key={`${settings.animation}-${settings.duration}-${settings.showProgress}`}

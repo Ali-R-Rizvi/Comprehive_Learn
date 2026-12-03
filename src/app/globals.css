@@ -1491,6 +1491,67 @@ html[data-splash="skip"] .splash-pending {
   mask-image: radial-gradient(ellipse at center, black 10%, transparent 65%);
 }
 
+/* Frame inset from the screen edge, with optional corner accents */
+.splash-border {
+  position: absolute;
+  inset: clamp(12px, 3vmin, 28px);
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-radius: 20px;
+  box-shadow: inset 0 0 40px color-mix(in srgb, currentColor 6%, transparent);
+  animation: splash-fade 900ms ease both;
+}
+
+.splash-border i {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 0 solid currentColor;
+  opacity: 0.9;
+}
+
+.splash-border i:nth-child(1) {
+  top: -1px;
+  left: -1px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+  border-top-left-radius: 20px;
+}
+
+.splash-border i:nth-child(2) {
+  top: -1px;
+  right: -1px;
+  border-top-width: 2px;
+  border-right-width: 2px;
+  border-top-right-radius: 20px;
+}
+
+.splash-border i:nth-child(3) {
+  bottom: -1px;
+  left: -1px;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+  border-bottom-left-radius: 20px;
+}
+
+.splash-border i:nth-child(4) {
+  right: -1px;
+  bottom: -1px;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+  border-bottom-right-radius: 20px;
+}
+
+.splash-frame .splash-border {
+  inset: 10px;
+  border-radius: 12px;
+}
+
+.splash-frame .splash-border i {
+  width: 20px;
+  height: 20px;
+  border-radius: 0;
+}
+
 /* Content */
 .splash-content {
   position: relative;
@@ -1607,7 +1668,7 @@ html[data-splash="skip"] .splash-pending {
 
 .splash-skip {
   position: absolute;
-  bottom: 26px;
+  bottom: clamp(28px, 6vmin, 52px);
   font-size: 11px;
   letter-spacing: 0.02em;
   opacity: 0.5;

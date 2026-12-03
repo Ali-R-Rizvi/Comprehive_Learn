@@ -10,6 +10,7 @@ export type SplashLogo =
   | "building";
 export type SplashBackground = "solid" | "gradient" | "soft";
 export type SplashAnimation = "fade" | "zoom" | "rise";
+export type SplashBorder = "none" | "simple" | "corners";
 export type SplashFrequency = "always" | "session";
 
 export type SplashSettings = {
@@ -21,6 +22,7 @@ export type SplashSettings = {
   logoImage: string | null;
   color: string;
   background: SplashBackground;
+  border: SplashBorder;
   animation: SplashAnimation;
   duration: number;
   showProgress: boolean;
@@ -36,6 +38,7 @@ export const defaultSplashSettings: SplashSettings = {
   logoImage: null,
   color: "#159b72",
   background: "gradient",
+  border: "corners",
   animation: "zoom",
   duration: 3,
   showProgress: true,
